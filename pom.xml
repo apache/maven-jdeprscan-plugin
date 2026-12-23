@@ -63,6 +63,8 @@ under the License.
   <properties>
     <mavenVersion>3.9.16</mavenVersion>
     <project.build.outputTimestamp>2025-12-22T00:07:24Z</project.build.outputTimestamp>
+    <!-- each IT forks its own Maven; override with -Dinvoker.parallelThreads=N -->
+    <invoker.parallelThreads>0.75C</invoker.parallelThreads>
   </properties>
 
   <dependencies>
@@ -122,6 +124,7 @@ under the License.
               <pomIncludes>
                 <include>*</include>
               </pomIncludes>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
             </configuration>
           </plugin>
         </plugins>
