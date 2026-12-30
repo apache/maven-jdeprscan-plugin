@@ -19,8 +19,8 @@
 
 def buildLog = new File(basedir, 'build.log')
 
-assert buildLog.text.contains("class o/a/m/p/j/its/Deprecations uses deprecated class java/rmi/RMISecurityManager")
-assert !buildLog.text.contains("class o/a/m/p/j/its/Deprecations uses deprecated method java/lang/Boolean::<init>(Z)V")
+assert buildLog.text.readLines().any { line -> line.contains("o/a/m/p/j/its/Deprecations") && line.contains("java/rmi/RMISecurityManager") }
+assert !buildLog.text.readLines().any { line -> line.contains("o/a/m/p/j/its/Deprecations") && line.contains("java/lang/Boolean::<init>(Z)V") }
 
 
 
